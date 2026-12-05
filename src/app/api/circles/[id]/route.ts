@@ -1,0 +1,2 @@
+import { apiRoute } from "@/lib/http/route"; import { ok } from "@/lib/http/responses"; import { requireSession } from "@/lib/auth/session"; import { getCircle } from "@/server/services/community-service";
+export const GET = apiRoute<{ id: string }>(async (request, context) => { const session = await requireSession(request); const { id } = await context.params; return ok({ circle: await getCircle(session.userId, id) }); });

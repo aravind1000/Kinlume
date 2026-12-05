@@ -1,0 +1,56 @@
+.row:global(.opportunity-card) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 17px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  animation: none;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.row:global(.opportunity-card):hover { transform: none; box-shadow: none; background: var(--surface-muted); }
+.category { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-muted); color: var(--ink-soft); }
+.content { min-width: 0; padding-top: 1px; }
+.row .title { margin: 0 0 3px; font-family: inherit; font-size: 15px; font-weight: 650; letter-spacing: -.012em; line-height: 1.35; overflow-wrap: anywhere; }
+.row .title a { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--brand-strong); text-decoration: none; }
+.row .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.row .title a:focus-visible { border-radius: 2px; outline: 2px solid var(--brand); outline-offset: 3px; }
+.row .organization, .row .location, .row .budget { display: block; margin: 0; overflow: hidden; color: var(--ink-soft); font-size: 12px; line-height: 1.6; text-overflow: ellipsis; white-space: nowrap; }
+.row .location { color: var(--muted); }
+.row .budget { color: var(--ink); }
+.context { display: flex; min-height: 18px; align-items: center; gap: 6px; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.hint { display: flex; min-width: 0; align-items: flex-start; gap: 5px; color: var(--success); }
+.hint > svg { flex: 0 0 auto; margin-top: 2px; }
+.hint > span { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.status { display: inline-flex; align-items: center; gap: 4px; color: var(--brand-strong); font-weight: 600; }
+.closed { color: var(--muted); }
+.save { display: grid; width: 44px; min-height: 44px; margin: -6px -6px 0 0; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: background-color 140ms ease, color 140ms ease; }
+.save:hover, .save[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-strong); }
+.save:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.save:disabled { cursor: wait; }
+.row .error { margin: 7px 0 0; color: var(--coral); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+
+@media (min-width: 960px) {
+  .row:global(.opportunity-card)[data-selected="true"] { background: var(--brand-soft); box-shadow: inset 3px 0 var(--brand); }
+  .row[data-selected="true"] .category { border-color: color-mix(in srgb, var(--brand) 18%, var(--line)); background: var(--surface); color: var(--brand-strong); }
+}
+
+@media (max-width: 600px) {
+  .row:global(.opportunity-card) { gap: 10px; padding: 15px 12px; }
+  .row .title { font-size: 15px; }
+  .save { margin-right: -5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row:global(.opportunity-card), .row:global(.opportunity-card) * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,18 @@
+.avatar .avatar-photo { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.account-security { padding-top: 24px; display: grid; gap: 28px; }
+.account-security form, .account-security > div { display: grid; gap: 14px; }
+.account-security h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.account-security p, .account-security small { color: var(--muted); line-height: 1.6; }
+.account-delete { border-top: 1px solid var(--line); padding-top: 24px; }
+.profile-editor > .settings-section { margin-bottom: 20px; }
+.profile-editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.profile-photo-editor { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+.identity-graph-row { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.identity-graph-row label { flex: 1 1 190px; }
+.identity-graph-row select { width: auto; min-height: 40px; max-width: 100%; }
+@media (max-width: 680px) {
+  .profile-editor-fields { grid-template-columns: 1fr; }
+  .profile-photo-editor { align-items: start; flex-direction: column; }
+  .identity-graph-row label { flex-basis: 100%; }
+  .profile-editor .page-header-actions { flex-wrap: wrap; }
+}

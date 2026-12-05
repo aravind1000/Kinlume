@@ -1,0 +1,12 @@
+.form.form { gap: 12px; }
+.form label { min-width: 0; }
+.form label > span { font-size: 12px; font-weight: 600; }
+.form input, .form textarea, .form select { min-width: 0; font-size: 13px; }
+.form textarea { resize: vertical; min-height: 96px; line-height: 21px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form .hint { margin: -2px 0 0; color: var(--muted); font-size: 11px; line-height: 18px; }
+.counter { margin-top: -8px; color: var(--muted); font-size: 10px; text-align: right; }
+.form .error { margin: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; color: var(--danger); font-size: 12px; line-height: 19px; }
+.form footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.form :global(.button) { min-height: 35px; padding: 6px 14px; border-radius: 18px; font-size: 12px; }
+@media (max-width: 559px) { .fields { grid-template-columns: minmax(0, 1fr); } .form input, .form textarea, .form select { font-size: 16px; } }

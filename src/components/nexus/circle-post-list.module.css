@@ -1,0 +1,92 @@
+.list.list { display: grid; min-width: 0; gap: 12px; }
+.list .post.post { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-sm); animation: arrive 160ms ease-out backwards; }
+.header { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.author { display: flex; min-width: 0; align-items: center; gap: 9px; }
+.author > div { min-width: 0; }
+.author :global(.avatar) { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; font-size: 12px; }
+.author strong { display: block; overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 650; line-height: 19px; text-overflow: ellipsis; white-space: nowrap; }
+.author a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.author > div > span { display: block; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 17px; text-overflow: ellipsis; white-space: nowrap; }
+.postMeta { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 2px; color: var(--muted); font-size: 11px; line-height: 16px; }
+.postMeta > span:first-child { color: var(--ink-soft); font-weight: 550; }
+.post.post .title { margin: 12px 0 5px; color: var(--ink); font-size: 16px; font-weight: 650; line-height: 23px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.post.post .body { margin: 12px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 21px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.post.post .title + .body { margin-top: 0; }
+.collapsed { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 5; -webkit-box-orient: vertical; }
+.titleCollapsed { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.expand { margin-top: 4px; padding: 4px 0; color: var(--brand); background: transparent; font-size: 12px; font-weight: 600; line-height: 18px; cursor: pointer; }
+.expand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.post.post .actions { display: flex; flex-wrap: wrap; min-width: 0; align-items: center; justify-content: flex-start; gap: 8px; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.actions :global(.button) { min-height: 32px; gap: 7px; padding: 5px 8px; border-radius: 6px; color: var(--ink-soft); font-size: 12px; line-height: 20px; font-weight: 600; }
+.actions :global(.button):hover { background: var(--surface-muted); color: var(--brand); }
+.actions > span { color: var(--muted); font-size: 11px; }
+.comments { display: grid; gap: 12px; padding-top: 12px; }
+.commentList { display: grid; gap: 10px; }
+.list .comment.comment { display: grid; min-width: 0; gap: 4px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.smallAuthor.smallAuthor { gap: 8px; }
+.smallAuthor :global(.avatar) { width: 28px; height: 28px; flex: 0 0 28px; font-size: 10px; }
+.smallAuthor strong { font-size: 12px; line-height: 18px; }
+.commentBody { min-width: 0; margin-left: 36px; padding: 9px 11px; border-radius: 0 9px 9px 9px; background: var(--surface-muted); }
+.post .commentBody p { margin: 0 0 5px; color: var(--ink-soft); font-size: 12px; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.commentBody > time, .commentBody > span { color: var(--muted); font-size: 10px; line-height: 15px; }
+.post .status { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); font-size: 12px; line-height: 19px; }
+.composer { display: grid; min-width: 0; gap: 6px; padding-top: 3px; }
+.composer > label { color: var(--ink-soft); font-size: 12px; font-weight: 600; line-height: 18px; }
+.composer textarea { width: 100%; min-height: 64px; padding: 9px 11px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-family: inherit; font-size: 13px; line-height: 20px; resize: vertical; }
+.composer textarea:focus { border-color: var(--brand); }
+.composer > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.composer > div > span { color: var(--muted); font-size: 10px; }
+.composer :global(.button) { min-height: 32px; padding: 5px 13px; border-radius: 18px; font-size: 12px; line-height: 20px; }
+.post .error { margin: 0; color: var(--danger); font-size: 12px; line-height: 19px; }
+.error p { margin: 0; }
+.error :global(.button) { min-height: 30px; margin-top: 3px; padding: 4px 7px; font-size: 12px; }
+.post a:focus-visible, .post button:focus-visible, .post textarea:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.postBadges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.postBadges span { padding: 2px 7px; border-radius: 4px; color: var(--brand-strong); background: var(--brand-soft); font-size: 10px; line-height: 15px; font-weight: 600; }
+.inlineAction { display: inline-flex; flex-direction: column; align-items: flex-start; }
+.inlineAction > button, .commentActions > button { display: inline-flex; min-height: 32px; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 5px; background: transparent; color: var(--ink-soft); font-size: 12px; line-height: 20px; cursor: pointer; }
+.inlineAction > button:hover, .commentActions > button:hover { color: var(--brand); background: var(--surface-muted); }
+.inlineAction > button[aria-pressed="true"] { color: var(--brand-strong); background: var(--brand-soft); }
+.inlineAction > button:disabled { cursor: default; opacity: .65; }
+.contentTools { position: relative; display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; }
+.menu { position: relative; }
+.menu:not([open]) > .menuItems { display: none; }
+.menu > summary { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: var(--muted); cursor: pointer; list-style: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary:hover, .menu[open] > summary { color: var(--brand); background: var(--surface-muted); }
+.menuItems { position: absolute; z-index: 8; top: 34px; right: 0; display: flex; width: 190px; max-width: 75vw; flex-direction: column; gap: 2px; padding: 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow-md); }
+.menuItems button, .menuItems a { display: flex; min-height: 34px; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 5px; color: var(--ink-soft); background: transparent; text-align: left; font-size: 12px; line-height: 18px; cursor: pointer; }
+.menuItems button:hover, .menuItems a:hover { color: var(--brand); background: var(--surface-muted); }
+.contentTools > .error { position: absolute; z-index: 7; right: 0; top: 32px; display: block; width: 220px; max-width: 70vw; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 11px; line-height: 17px; box-shadow: var(--shadow-sm); }
+.toolNotice { display: block; max-width: 100px; color: var(--muted); font-size: 10px; line-height: 15px; text-align: right; pointer-events: none; }
+.commentHeader { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.commentActions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-left: 36px; }
+.commentActions > button, .commentActions .inlineAction > button { min-height: 28px; padding: 3px 6px; font-size: 11px; }
+.replies { min-width: 0; margin-left: 36px; padding-left: 10px; border-left: 2px solid var(--line); }
+.replies .commentBody, .replies .commentActions { margin-left: 0; }
+.edited { color: var(--muted); font-size: 10px; }
+.editForm textarea, .editForm input { font-size: 14px; }
+.editForm footer { flex-wrap: wrap; }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 559px) {
+  .list .post.post { padding: 13px; }
+  .header { gap: 8px; }
+  .author { gap: 7px; }
+  .author strong { font-size: 12px; }
+  .author > div > span { max-width: 155px; font-size: 11px; }
+  .postMeta { font-size: 10px; }
+  .composer textarea { font-size: 16px; }
+  .editForm textarea, .editForm input { font-size: 16px; }
+  .replies { margin-left: 12px; }
+  .actions :global(.button), .composer :global(.button) { min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .list .post.post { animation: none; } }
+@media (any-pointer: coarse) {
+  .actions :global(.button), .composer :global(.button), .inlineAction > button,
+  .commentActions > button, .commentActions .inlineAction > button,
+  .menuItems button, .menuItems a, .expand { min-height: 44px; }
+  .menu > summary { width: 44px; height: 44px; }
+  .menuItems, .contentTools > .error { top: 48px; }
+  .composer textarea, .editForm textarea, .editForm input { font-size: 16px; }
+}

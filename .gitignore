@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.tmp-postgres/
+.tmp-postgres.log
+.tmp-*
+.nexus-local/
+.nexus-data/
+.DS_Store
+prisma/*.db

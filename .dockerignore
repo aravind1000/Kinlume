@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.github
+.nexus-local
+.nexus-data
+.env
+.env.*
+coverage
+docs
+playwright-report
+test-results
+tests
+*.md
+*.log
+*.tsbuildinfo

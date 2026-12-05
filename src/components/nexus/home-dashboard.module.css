@@ -1,0 +1,179 @@
+.dashboard {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  gap: 20px;
+  min-width: 0;
+  font-family: var(--font-display);
+}
+
+.dashboard :global(.home-welcome) { align-items: center; flex-wrap: wrap; gap: 16px 24px; }
+.dashboard :global(.home-welcome) > div { min-width: 0; }
+.dashboard :global(.home-welcome) > div:first-child { flex: 1 1 360px; }
+.welcomeActions { display: flex; max-width: 100%; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dashboard .welcomeActions > a { min-height: 40px; padding: 9px 12px; font-size: 13px; }
+.dashboard :global(.button) { font-family: var(--font-display); font-weight: 600; }
+.dashboard :global(.home-welcome .eyebrow) { margin-bottom: 8px; color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .01em; text-transform: none; }
+.dashboard :global(.home-welcome h1) { font-size: clamp(26px, 2.6vw, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -.035em; }
+.dashboard :global(.home-welcome p) { margin-top: 8px; max-width: 76ch; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.dashboard :global(.home-welcome p span) { margin-inline: 6px; color: var(--line-strong); }
+.dashboard :global(.home-welcome p strong) { color: var(--ink-soft); font-weight: 500; }
+.dashboard :global(.home-feature-grid) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 18px; }
+.dashboard :global(.home-feature-grid) > * { min-width: 0; }
+.dashboard :global(.home-feature-grid) > :global(.card) { display: grid; min-height: 180px; align-items: center; }
+.dashboard :global(.today-nexus) { border-color: var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); }
+.dashboard :global(.today-topline) { min-height: 42px; gap: 12px; padding: 10px 18px; background: var(--surface); }
+.dashboard :global(.today-topline .eyebrow) { color: var(--brand); font-size: 12px; font-weight: 650; letter-spacing: 0; text-transform: none; }
+.dashboard :global(.today-topline) > span { font-size: 11px; }
+.dashboard :global(.today-grid) { grid-template-columns: minmax(0, 1fr); }
+.dashboard :global(.today-person), .dashboard :global(.today-why) { min-width: 0; padding: 18px; }
+.dashboard :global(.today-person) { align-content: start; border: 0; padding-bottom: 16px; }
+.dashboard :global(.today-person-head) { grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 14px; align-items: center; }
+.dashboard :global(.today-person-head .avatar) { width: 56px; height: 56px; border-radius: 50%; font-size: 20px; }
+.dashboard :global(.today-person-head) > div { min-width: 0; }
+.dashboard :global(.today-person-head h2) { font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.dashboard :global(.today-person-head p) { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.dashboard :global(.today-person-head small) { font-size: 12px; flex-wrap: wrap; }
+.dashboard :global(.today-person-head .score) { width: 56px; height: 56px; font-size: 17px; grid-column: auto; grid-row: auto; margin: 0; }
+.dashboard :global(.today-tags) { margin: 12px 0; gap: 6px; }
+.dashboard :global(.today-tags .tag) { padding: 5px 9px; font-size: 11px; border-radius: 6px; }
+.dashboard :global(.today-contribution-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.dashboard :global(.today-contribution-grid) > div { border: 0; border-radius: 0; border-top: 1px solid var(--line); padding: 14px 0 0; background: transparent; }
+.dashboard :global(.today-contribution-grid span) { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.dashboard :global(.today-contribution-grid p) { font-size: 13px; line-height: 1.65; margin-top: 6px; overflow-wrap: anywhere; }
+.dashboard :global(.today-why) { padding-top: 16px; border-top: 1px solid var(--line); background: var(--surface-muted); }
+.dashboard :global(.today-why-label) { margin: 0; font-size: 13px; font-weight: 650; letter-spacing: 0; text-transform: none; }
+.dashboard :global(.today-why ol) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 12px 0; }
+.dashboard :global(.today-why li) { grid-template-columns: 18px minmax(0, 1fr); gap: 8px; }
+.dashboard :global(.today-why li p) { margin: 0; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.dashboard :global(.today-why li) > span { width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: var(--brand-soft); }
+.dashboard :global(.potential-outcome) { border: 0; border-radius: 8px; padding: 12px 14px; background: var(--surface); }
+.dashboard :global(.potential-outcome span) { color: var(--ink-soft); font-size: 11px; font-weight: 650; letter-spacing: 0; text-transform: none; }
+.dashboard :global(.potential-outcome p) { color: var(--muted); font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; font-weight: 400; }
+.dashboard :global(.today-actions) { display: flex; flex-wrap: wrap; align-items: center; margin-top: 12px; gap: 8px; }
+.dashboard :global(.today-actions .button) { width: auto; flex: 0 1 auto; font-size: 12px; min-height: 40px; padding: 10px 15px; }
+.dashboard :global(.today-actions .button-primary) { margin-right: auto; }
+.dashboard :global(.today-actions .button-quiet) { padding-inline: 12px; }
+.dashboard :global(.today-actions .button:disabled) { opacity: .65; }
+.dashboard :global(.dashboard-columns) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.dashboard :global(.dashboard-primary), .dashboard :global(.dashboard-secondary) { min-width: 0; gap: 20px; }
+.dashboard :global(.section-heading) { align-items: start; gap: 12px; margin-bottom: 12px; }
+.dashboard :global(.section-heading h2) { font-size: 19px; font-weight: 650; line-height: 1.3; letter-spacing: -.025em; }
+.dashboard :global(.section-heading p) { margin-top: 5px; font-size: 12px; line-height: 1.55; }
+.dashboard :global(.section-heading .text-link) { flex-shrink: 0; min-height: 32px; padding-top: 2px; }
+.dashboard :global(.opportunity-list), .dashboard :global(.people-help-list) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dashboard :global(.person-card.compact), .dashboard :global(.opportunity-card.compact) { padding: 14px; border-radius: 12px; }
+.dashboard :global(.person-card-top) { grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 10px; align-items: start; }
+.dashboard :global(.person-card-top .avatar), .dashboard :global(.person-card-top .score) { width: 40px; height: 40px; }
+.dashboard :global(.person-card-identity) > a { font-size: 15px; overflow: visible; white-space: normal; line-height: 1.4; overflow-wrap: anywhere; }
+.dashboard :global(.person-card-identity p) { font-size: 12px; white-space: normal; }
+.dashboard :global(.person-card-identity span) { font-size: 11px; overflow-wrap: anywhere; }
+.dashboard :global(.person-card-identity span svg) { flex-shrink: 0; }
+.dashboard :global(.person-card.compact .person-card-actions) { margin-top: auto; padding-top: 14px; border-top: 0; }
+.dashboard :global(.person-card.compact .person-card-actions .button), .dashboard :global(.opportunity-card.compact footer .button) { min-height: 38px; padding: 8px 12px; font-size: 12px; }
+.dashboard :global(.opportunity-card h3) { font-size: 16px; font-weight: 650; line-height: 1.45; margin: 12px 0 4px; }
+.dashboard :global(.opportunity-card .opportunity-org) { font-size: 12px; }
+.dashboard :global(.opportunity-meta) { flex-wrap: wrap; font-size: 11px; gap: 8px 12px; margin-block: 14px; }
+.dashboard :global(.opportunity-meta span) { overflow-wrap: anywhere; }
+.dashboard :global(.opportunity-meta svg) { flex-shrink: 0; }
+.dashboard :global(.opportunity-card .tag) { font-size: 10px; letter-spacing: .01em; padding: 4px 7px; }
+.dashboard :global(.opportunity-card .match-label) { font-size: 10px; }
+.dashboard :global(.dashboard-secondary) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.dashboard :global(.radar-card), .dashboard :global(.suggested-circle-card), .dashboard :global(.suggested-actions-card) { min-width: 0; padding: 16px; border-radius: 12px; }
+.dashboard :global(.radar-card h3), .dashboard :global(.suggested-circle-card h3) { font-size: 17px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+.dashboard :global(.radar-card .eyebrow), .dashboard :global(.suggested-circle-card .eyebrow) { font-size: 11px; letter-spacing: 0; text-transform: none; }
+.dashboard :global(.radar-empty .feature-icon) { margin-bottom: 14px; }
+.dashboard :global(.radar-visual) { margin-bottom: 12px; }
+.dashboard :global(.suggested-circle-card) { flex-direction: column; gap: 14px; }
+.dashboard :global(.suggested-circle-card) > div > div { font-size: 12px; }
+.dashboard :global(.suggested-actions-card) { grid-column: auto; }
+.dashboard :global(.suggested-actions-card .section-heading h2) { font-size: 17px; }
+.dashboard :global(.suggested-actions-card strong) { font-size: 13px; font-weight: 600; line-height: 1.5; }
+.dashboard :global(.suggested-actions-card small) { font-size: 12px; line-height: 1.5; margin-top: 3px; }
+.dashboard :global(.suggested-actions-card) > a { padding-block: 10px; border-radius: 4px; }
+.dashboard :global(.home-journeys) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dashboard :global(.home-journeys) > :only-child { grid-column: 1 / -1; }
+.dashboard :global(.journey-row) { padding: 14px; border-radius: 12px; }
+.dashboard :global(.journey-copy h3) { font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.dashboard :global(.journey-copy p) { font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.dashboard :global(.journey-copy) > span { font-size: 10px; }
+.dashboard :global(.journey-empty) { flex-wrap: wrap; }
+.dashboard :global(.journey-empty .journey-copy) { flex-basis: 200px; }
+.dashboard :global(.journey-empty) > a { margin-left: auto; }
+.dashboard :global(.form-notice) { gap: 12px; flex-wrap: wrap; }
+.dashboard :global(.inline-error) { font-size: 13px; overflow-wrap: anywhere; }
+.dashboard :global(a:focus-visible), .dashboard :global(button:focus-visible) { outline: 2px solid var(--brand); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard > :global(.home-welcome) { animation: arrive 340ms ease-out both; }
+  .dashboard > :global(.home-feature-grid) { animation: arrive 400ms 50ms ease-out both; }
+  .dashboard > :global(.dashboard-columns) { animation: arrive 440ms 100ms ease-out both; }
+  .dashboard :global(.person-card), .dashboard :global(.opportunity-card), .dashboard :global(.suggested-actions-card) > a { transition: box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dashboard :global(.person-card:hover), .dashboard :global(.opportunity-card:hover), .dashboard :global(.suggested-actions-card) > a:hover { transform: none; }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 1200px) {
+  .dashboard :global(.today-grid) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .dashboard :global(.today-why) { height: 100%; border-top: 0; border-left: 1px solid var(--line); }
+  .dashboard :global(.today-person-head) { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; }
+  .dashboard :global(.today-person-head .avatar), .dashboard :global(.today-person-head .score) { width: 44px; height: 44px; }
+  .dashboard :global(.today-person-head h2) { font-size: 20px; }
+  .dashboard :global(.today-person-head .score) { font-size: 14px; }
+  .dashboard :global(.today-contribution-grid), .dashboard :global(.today-why ol) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+
+@media (max-width: 1050px) {
+  .dashboard :global(.home-feature-grid) { grid-template-columns: minmax(0, 1fr); }
+  .dashboard :global(.opportunity-list), .dashboard :global(.people-help-list), .dashboard :global(.dashboard-secondary) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard :global(.opportunity-list) > :last-child:nth-child(odd), .dashboard :global(.people-help-list) > :last-child:nth-child(odd), .dashboard :global(.dashboard-secondary) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+  .dashboard { gap: 18px; }
+  .dashboard :global(.home-welcome) { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .dashboard :global(.home-welcome h1) { font-size: 26px; }
+  .dashboard :global(.home-welcome p) { font-size: 12px; }
+  .dashboard :global(.home-welcome) > div:first-child { flex-basis: auto; }
+  .dashboard :global(.today-topline) { padding: 10px 16px; }
+  .dashboard :global(.today-topline) > span:not(:global(.eyebrow)) { display: none; }
+  .dashboard :global(.today-person), .dashboard :global(.today-why) { padding: 16px; }
+  .dashboard :global(.today-person-head) { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; }
+  .dashboard :global(.today-person-head .avatar) { width: 44px; height: 44px; font-size: 17px; }
+  .dashboard :global(.today-person-head h2) { font-size: 20px; }
+  .dashboard :global(.today-person-head .score) { width: 44px; height: 44px; grid-column: auto; grid-row: auto; font-size: 13px; }
+  .dashboard :global(.today-contribution-grid), .dashboard :global(.today-why ol) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .dashboard :global(.today-actions) { display: flex; flex-wrap: wrap; }
+  .dashboard :global(.today-actions) > :first-child { flex-basis: 100%; }
+  .dashboard :global(.today-actions .button) { flex-grow: 1; min-height: 42px; }
+  .dashboard :global(.dashboard-secondary), .dashboard :global(.opportunity-list), .dashboard :global(.people-help-list), .dashboard :global(.home-journeys) { grid-template-columns: minmax(0, 1fr); }
+  .dashboard :global(.section-heading) { flex-wrap: wrap; gap: 6px; }
+  .dashboard :global(.section-heading h2) { font-size: 18px; }
+  .dashboard :global(.section-heading p) { max-width: 40ch; }
+  .dashboard :global(.journey-empty) > a { margin-left: 0; }
+}
+
+@media (max-width: 360px) {
+  .dashboard :global(.today-person), .dashboard :global(.today-why) { padding: 14px; }
+  .dashboard :global(.today-topline) { padding-inline: 14px; }
+  .dashboard :global(.today-person-head) { grid-template-columns: 36px minmax(0, 1fr) 40px; gap: 8px; }
+  .dashboard :global(.today-person-head .avatar) { width: 36px; height: 36px; }
+  .dashboard :global(.today-person-head h2) { font-size: 18px; }
+  .dashboard :global(.today-person-head p) { font-size: 12px; }
+  .dashboard :global(.today-person-head .score) { width: 40px; height: 40px; }
+}
+
+@media (pointer: coarse) {
+  .dashboard .welcomeActions > a { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard, .dashboard *, .dashboard *::before, .dashboard *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

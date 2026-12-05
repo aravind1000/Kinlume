@@ -1,0 +1,116 @@
+:global(.resource-dialog):has(.application) {
+  width: min(580px, 100%);
+  border-radius: 16px;
+  animation: application-arrive 160ms ease-out both;
+}
+
+:global(.resource-dialog):has(.application) > header {
+  padding: 24px 24px 20px;
+  gap: 16px;
+}
+
+:global(.resource-dialog):has(.application) > header h2 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+:global(.resource-dialog):has(.application) > header p {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+:global(.resource-dialog):has(.application) > header button {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.application {
+  gap: 10px;
+  padding: 20px 24px 24px;
+  font-family: var(--font-display);
+}
+
+.context {
+  padding: 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-muted);
+  overflow-wrap: anywhere;
+}
+
+.contextLabel {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.context p {
+  margin: 8px 0 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.context > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.context > div span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.context svg { flex-shrink: 0; }
+
+.application label { font-size: 13px; }
+.application textarea { min-height: 136px; font: inherit; font-size: 14px; line-height: 1.6; border-radius: 10px; }
+.application textarea:disabled { opacity: 0.7; }
+
+.hint {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  color: var(--ink-soft);
+}
+
+.hint small { font-size: 11px; line-height: 1.5; }
+.hint small:last-child { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.application footer { margin-top: 10px; padding-top: 18px; gap: 10px; }
+.application footer :global(.button) { min-height: 42px; font-size: 13px; }
+
+@keyframes application-arrive {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  :global(.resource-dialog):has(.application) > header { padding: 20px 18px 16px; }
+  :global(.resource-dialog):has(.application) > header h2 { font-size: 19px; }
+  .application { padding: 18px; }
+  .context { padding: 12px; }
+  .hint { flex-wrap: wrap; gap: 4px 12px; }
+  .application footer :global(.button) { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.resource-dialog):has(.application) { animation: none; }
+}
+@media (any-pointer: coarse) {
+  .application textarea { font-size: 16px; }
+  .application footer :global(.button) { min-height: 44px; }
+}

@@ -1,0 +1,68 @@
+/* Shared, finite interaction feedback. No page transforms, scroll observers,
+   delayed visibility, remount keys, or extra animation runtime. */
+:root {
+  --motion-fast: 140ms;
+  --motion-base: 180ms;
+  --motion-enter: 220ms;
+  --motion-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+.button, .icon-button, .card-action-icon {
+  transition: color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-base) var(--motion-ease);
+}
+
+:is(.button, .icon-button, .card-action-icon):active:not(:disabled):not([aria-disabled="true"]) {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 22%, transparent);
+}
+
+:where(input, textarea, select) {
+  transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page children mount naturally during navigation; form edits and live
+     refreshes never replay this animation or throw away component state. */
+  .app-main > :not(.loading-state):not(.standalone-state) {
+    animation: nexion-page-enter var(--motion-enter) var(--motion-ease);
+  }
+
+  .form-notice, .notification-count-badge {
+    animation: nexion-feedback-in var(--motion-base) ease-out;
+  }
+
+  .score-value { animation: nexion-score-in 380ms var(--motion-ease); }
+}
+
+@keyframes nexion-page-enter {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+@keyframes nexion-feedback-in {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+@keyframes nexion-score-in {
+  from { stroke-dasharray: 0 100; }
+}
+
+@media (any-pointer: coarse) {
+  /* Include touch laptops and tablets with a connected mouse. These selectors
+     outrank compact page-module defaults without changing fine-pointer UI. */
+  :root body :is(button, a).button,
+  :root body :is(button, a).icon-button,
+  :root body :is(button, a).card-action-icon { min-height: 44px; }
+  :root body :is(button, a).icon-button,
+  :root body :is(button, a).card-action-icon { min-width: 44px; }
+  /* Keep text-entry readable without disabling pinch zoom on touch devices. */
+  body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  :root body :is(textarea, select):not([hidden]) { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-main > :not(.loading-state):not(.standalone-state),
+  .form-notice, .notification-count-badge, .score-value { animation: none; }
+  .button, .icon-button, .card-action-icon, input, textarea, select { transition: none; }
+}

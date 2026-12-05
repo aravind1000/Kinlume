@@ -1,0 +1,53 @@
+.orbit {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  isolation: isolate;
+  color: var(--brand, #0a66c2);
+}
+
+.stage { position: relative; height: 360px; overflow: hidden; perspective: 850px; }
+.scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+.disc { position: absolute; top: 50%; left: 50%; width: 260px; height: 260px; border: 1px solid color-mix(in srgb, var(--brand) 8%, transparent); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--brand) 9%, transparent), transparent 72%); transform: translate(-50%, -50%); }
+.ring { position: absolute; top: 50%; left: 50%; width: 85%; max-width: 390px; height: 215px; border: 1px solid color-mix(in srgb, var(--brand) 24%, transparent); border-radius: 50%; transform: translate(-50%, -50%) rotate(-24deg); }
+.ringTwo { width: 71%; height: 265px; border-color: color-mix(in srgb, var(--brand) 16%, transparent); transform: translate(-50%, -50%) rotate(35deg); }
+.ringThree { width: 56%; height: 170px; border-style: dashed; border-color: color-mix(in srgb, var(--brand) 19%, transparent); transform: translate(-50%, -50%) rotate(18deg); }
+.core { position: absolute; top: 50%; left: 50%; width: 106px; height: 106px; margin: -53px 0 0 -53px; transform-style: preserve-3d; animation: float 7s ease-in-out infinite; }
+.core > span { display: grid; width: 100%; height: 100%; place-items: center; border: 1px solid rgb(255 255 255 / 45%); border-radius: 29px; background: linear-gradient(145deg, #398fe2, #0a66c2 64%, #084987); color: white; box-shadow: 0 14px 0 -3px #084987, 0 27px 32px -16px rgb(10 102 194 / 42%), inset 0 1px 0 rgb(255 255 255 / 36%); transform: rotate(-9deg) rotateY(-14deg) rotateX(12deg); }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 8px 22px rgb(18 44 69 / 6%); font-size: 12px; font-weight: 650; white-space: nowrap; }
+.chip svg { flex-shrink: 0; color: var(--brand); }
+.goals { top: 49px; left: 7%; transform: translateZ(18px) rotate(-5deg); }
+.skills { top: 101px; right: 1%; transform: translateZ(32px) rotate(5deg); }
+.ideas { bottom: 40px; left: 23%; transform: translateZ(25px) rotate(-3deg); }
+.point { position: absolute; width: 12px; height: 12px; border: 3px solid var(--surface); border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 25%, transparent); }
+.pointOne { left: 16%; top: 54%; }
+.pointTwo { right: 28%; top: 20%; background: #8b6948; }
+.pointThree { right: 15%; bottom: 27%; width: 9px; height: 9px; border-width: 2px; }
+.orbit[data-compact="true"] .stage { height: 225px; }
+.orbit[data-compact="true"] .core { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+.orbit[data-compact="true"] .core > span { border-radius: 22px; }
+.orbit[data-compact="true"] .disc { width: 190px; height: 190px; }
+.orbit[data-compact="true"] .ring { height: 125px; }
+.orbit[data-compact="true"] .ringTwo { height: 175px; }
+.orbit[data-compact="true"] .ringThree { height: 95px; }
+.orbit[data-compact="true"] .chip { display: none; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+@media (max-width: 420px) {
+  .stage { height: 315px; }
+  .core { width: 87px; height: 87px; margin: -43.5px 0 0 -43.5px; }
+  .core > span { border-radius: 24px; }
+  .chip { gap: 6px; padding: 10px 11px; font-size: 11px; }
+  .goals { top: 42px; left: 4%; }
+  .skills { top: 94px; right: 1%; }
+  .ideas { bottom: 23px; left: 18%; }
+  .ring { height: 185px; }
+  .ringTwo { height: 215px; }
+  .ringThree { height: 145px; }
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .core { animation: none; }
+  .stage .scene { transform: none !important; transition: none; }
+}

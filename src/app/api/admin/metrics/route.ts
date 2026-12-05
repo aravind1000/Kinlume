@@ -1,0 +1,2 @@
+import { apiRoute } from "@/lib/http/route"; import { ok } from "@/lib/http/responses"; import { requireSession } from "@/lib/auth/session"; import { requireRole } from "@/lib/auth/authorization"; import { adminMetrics } from "@/server/services/admin-service";
+export const GET = apiRoute(async (request) => { const session = await requireSession(request); requireRole(session, ["ADMIN", "MODERATOR"]); return ok(await adminMetrics()); });

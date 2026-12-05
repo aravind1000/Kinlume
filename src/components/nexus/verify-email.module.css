@@ -1,0 +1,29 @@
+.page { min-height: 100svh; padding: 20px 20px 24px; background: var(--bg); }
+.shell { width: min(460px, 100%); min-width: 0; margin: 0 auto; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.header > a:last-child { color: var(--muted); font-size: 12px; }
+.header > a:last-child:hover { color: var(--brand); text-decoration: underline; }
+.card { display: grid; gap: 14px; min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-sm); animation: arrive 220ms ease-out both; }
+.step { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.icon { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 50%; background: var(--brand-soft); color: var(--brand); }
+.icon.success { color: var(--success); }
+.icon.error { color: var(--danger); background: var(--danger-soft); }
+.card h1 { margin: 0; font-family: inherit; font-size: 26px; font-weight: 650; line-height: 1.2; letter-spacing: -.025em; }
+.card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.tip { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-muted); font-size: 12px; line-height: 1.6; }
+.tip strong { color: var(--ink-soft); font-weight: 650; }
+.tip span { color: var(--muted); }
+.actions { display: grid; gap: 8px; }
+.card :global(.button) { min-height: 42px; width: 100%; min-width: 0; padding: 10px 14px; border-radius: 24px; font-size: 13px; text-align: center; }
+.card :global(.form-notice) { margin: 0; font-size: 12px; line-height: 1.6; }
+.card > small { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.localLink { color: var(--brand); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; text-align: center; }
+.localLink:hover { text-decoration: underline; }
+.switchAccount { display: grid; justify-items: center; gap: 3px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.switchAccount :global(.button) { width: auto; min-height: 34px; padding: 6px 10px; color: var(--brand-strong); font-size: 12px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 14px 2px; color: var(--muted); font-size: 11px; }
+.footer > div { display: flex; gap: 14px; }
+.footer a:hover { color: var(--brand); text-decoration: underline; }
+@keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 480px) { .page { padding: 16px 14px; } .card { padding: 18px; } .card h1 { font-size: 24px; } .header { margin-bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }

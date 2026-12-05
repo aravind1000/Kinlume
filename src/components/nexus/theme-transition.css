@@ -1,0 +1,63 @@
+/* A single, feathered palette reveal. Text and layout stay perfectly still;
+   there is no page zoom, blur, or collection of independent component fades.
+   Temporary attributes are owned and removed by the shared theme runtime. */
+:root[data-theme-settling],
+:root[data-theme-settling] *,
+:root[data-theme-settling] *::before,
+:root[data-theme-settling] *::after {
+  transition: none !important;
+}
+
+:root[data-theme-transition]::view-transition {
+  pointer-events: none;
+}
+
+:root[data-theme-transition]::view-transition-group(root),
+:root[data-theme-transition]::view-transition-old(root),
+:root[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-transition]::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+:root[data-theme-transition]::view-transition-old(root) { z-index: 1; }
+:root[data-theme-transition]::view-transition-new(root) {
+  z-index: 2;
+  mask-size: 300% 300%;
+  mask-repeat: no-repeat;
+  mask-mode: alpha;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-transition="dark"]::view-transition-new(root) {
+    mask-image: linear-gradient(to bottom left, #000 48%, transparent 52%);
+    animation: kinlume-theme-to-dark 420ms cubic-bezier(.22, .61, .36, 1) both;
+  }
+  :root[data-theme-transition="light"]::view-transition-new(root) {
+    mask-image: linear-gradient(to top right, #000 48%, transparent 52%);
+    animation: kinlume-theme-to-light 420ms cubic-bezier(.22, .61, .36, 1) both;
+  }
+}
+
+/* Percentage-sized masks scale with phones, tablets and ultrawide displays.
+   The slight endpoint overscan leaves the first frame fully hidden and the
+   last fully covered, without a hard edge or a long invisible animation tail. */
+@keyframes kinlume-theme-to-dark {
+  from { mask-position: 20% 80%; }
+  to { mask-position: 80% 20%; }
+}
+@keyframes kinlume-theme-to-light {
+  from { mask-position: 80% 20%; }
+  to { mask-position: 20% 80%; }
+}
+
+/* Also cancel the effect if the preference changes during a running reveal. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-transition]::view-transition-new(root) {
+    animation: none;
+    mask-image: none;
+  }
+}

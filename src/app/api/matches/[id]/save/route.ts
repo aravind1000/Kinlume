@@ -1,0 +1,3 @@
+import { apiRoute } from "@/lib/http/route"; import { ok } from "@/lib/http/responses"; import { requireSession } from "@/lib/auth/session"; import { enforceSameOrigin } from "@/lib/security/request"; import { setMatchSaved } from "@/server/services/matching-service";
+export const POST = apiRoute<{ id: string }>(async (request, context) => { enforceSameOrigin(request); const session = await requireSession(request); const { id } = await context.params; return ok(await setMatchSaved(session.userId, id, true)); });
+export const DELETE = apiRoute<{ id: string }>(async (request, context) => { enforceSameOrigin(request); const session = await requireSession(request); const { id } = await context.params; return ok(await setMatchSaved(session.userId, id, false)); });

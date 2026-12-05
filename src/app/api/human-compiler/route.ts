@@ -1,0 +1,2 @@
+import { apiRoute } from "@/lib/http/route"; import { ok } from "@/lib/http/responses"; import { requireSession } from "@/lib/auth/session"; import { enforceSameOrigin, parseJson } from "@/lib/security/request"; import { compilerSchema } from "@/lib/validation/agent"; import { compileTeam } from "@/server/services/agent-service";
+export const POST = apiRoute(async (request) => { enforceSameOrigin(request); const session = await requireSession(request); const { objective } = await parseJson(request, compilerSchema); return ok(await compileTeam(session.userId, objective)); });

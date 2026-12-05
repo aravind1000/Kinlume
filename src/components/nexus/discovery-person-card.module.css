@@ -1,0 +1,57 @@
+.card.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  animation: arrive 180ms ease-out backwards;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.card.card:hover {
+  transform: none;
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.utilities { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.utilities > div { display: flex; gap: 2px; }
+.score { display: inline-flex; align-items: center; gap: 4px; color: var(--brand-strong); font-size: 11px; font-weight: 650; }
+.utility { display: grid; width: 28px; height: 28px; padding: 0; place-items: center; border-radius: 50%; color: var(--muted); background: transparent; cursor: pointer; }
+.utility:hover, .utility[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand); }
+.utility:disabled { cursor: wait; opacity: .6; }
+.identity { display: flex; min-width: 0; flex-direction: column; align-items: center; text-align: center; }
+.identity :global(.avatar) { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%; font-size: 18px; }
+.card .identity h3 { width: 100%; margin: 6px 0 1px; overflow: hidden; color: var(--ink); font-size: 16px; font-weight: 650; line-height: 21px; text-overflow: ellipsis; white-space: nowrap; }
+.identity h3 a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.card.card .headline { display: -webkit-box; width: 100%; min-height: 34px; margin: 0; overflow: hidden; color: var(--ink-soft); font-size: 13px; line-height: 17px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.location { display: flex; max-width: 100%; align-items: center; gap: 3px; margin-top: 3px; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.skills { display: flex; min-width: 0; justify-content: center; gap: 5px; }
+.skills span { min-width: 0; max-width: 50%; padding: 1px 7px; overflow: hidden; border-radius: 4px; background: var(--surface-muted); color: var(--ink-soft); font-size: 11px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.card.card .reason { display: flex; align-items: flex-start; gap: 5px; margin: 0; color: var(--muted); font-size: 12px; line-height: 16px; }
+.reason > svg { margin-top: 2px; color: var(--brand); }
+.reason strong { font-weight: 600; color: var(--ink-soft); }
+.reason > span { display: -webkit-box; min-height: 32px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.footer { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 2px; }
+.actions { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.card .connect { min-width: 0; min-height: 32px; flex: 1 1 auto; gap: 5px; padding: 5px 9px; border: 1px solid var(--brand); border-radius: 18px; color: var(--brand); background: transparent; font-size: 12px; line-height: 20px; font-weight: 650; white-space: nowrap; }
+.card .connect:hover:not(:disabled) { background: var(--brand-soft); }
+.card .connect:disabled { border-color: var(--line-strong); color: var(--muted); background: var(--surface-muted); opacity: 1; }
+.detail { display: inline-flex; min-height: 32px; flex: 0 0 auto; align-items: center; gap: 1px; color: var(--brand); font-size: 12px; font-weight: 600; }
+.detail:hover { text-decoration: underline; text-underline-offset: 3px; }
+.report { display: inline-flex; min-height: 16px; align-self: center; align-items: center; gap: 4px; padding-inline: 7px; color: var(--muted); font-size: 10px; line-height: 14px; }
+.report:hover { color: var(--ink); text-decoration: underline; }
+.connectionForm.connectionForm label { color: var(--ink-soft); font-size: 13px; }
+.connectionForm.connectionForm small { margin-top: -9px; color: var(--muted); font-size: 12px; }
+.connectionForm.connectionForm :global(.connection-context) p { gap: 3px; font-size: 13px; line-height: 1.5; }
+.connectionForm.connectionForm footer { flex-wrap: wrap; }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .card.card { animation: none; transition: none; }
+  .card.card:hover { transform: none; }
+}

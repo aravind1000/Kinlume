@@ -1,0 +1,50 @@
+.page { max-width: 710px; margin: 0 auto; color: var(--ink); animation: appear 160ms ease-out; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 35px; color: var(--ink-soft); font-size: 12px; text-decoration: none; margin-bottom: 10px; }
+.back:hover, .textLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.heading { margin-bottom: 16px; }
+.heading h1, .receipt h1 { margin: 0; font-size: 25px; line-height: 1.3; letter-spacing: -.5px; }
+.heading p { margin: 6px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.6; }
+.form, .receipt { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 18px; }
+.warning { display: flex; align-items: flex-start; gap: 9px; background: var(--surface-muted); border-radius: 6px; padding: 11px 12px; margin-bottom: 18px; }
+.warning > svg { flex-shrink: 0; color: var(--brand-strong); margin-top: 1px; }
+.warning p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
+.warning strong { display: block; color: var(--ink); font-weight: 650; margin-bottom: 2px; }
+.field { display: grid; gap: 8px; margin: 16px 0; font-size: 13px; line-height: 1.5; font-weight: 650; }
+.field small { font-size: 12px; color: var(--ink-soft); font-weight: 400; margin-left: 5px; }
+.field select, .field textarea { width: 100%; min-width: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 11px; font: inherit; font-size: 13px; font-weight: 400; }
+.field textarea { resize: vertical; min-height: 108px; line-height: 1.6; }
+.field textarea::placeholder { color: var(--ink-soft); }
+.field .fieldHint { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-soft); font-size: 11px; font-weight: 400; }
+.fieldHint > span { flex-shrink: 0; }
+.blockChoice { display: flex; align-items: flex-start; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+.blockChoice input { accent-color: var(--brand); width: 17px; height: 17px; margin: 2px 0 0; flex-shrink: 0; }
+.blockChoice strong { font-size: 13px; line-height: 1.4; font-weight: 650; }
+.blockChoice small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
+.form footer { margin-top: 19px; display: flex; justify-content: flex-end; gap: 16px; align-items: center; padding-top: 15px; border-top: 1px solid var(--line); }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 37px; border-radius: 20px; padding: 8px 15px; font: inherit; font-size: 13px; line-height: 1.5; font-weight: 650; cursor: pointer; text-decoration: none; }
+.primary { background: var(--brand); border: 1px solid var(--brand); color: var(--surface); }
+.primary:hover:not(:disabled) { background: var(--brand-strong); }
+.secondary { background: var(--surface); border: 1px solid var(--brand); color: var(--brand-strong); }
+.secondary:hover:not(:disabled) { background: var(--brand-soft); }
+.primary:disabled, .secondary:disabled { cursor: not-allowed; opacity: .6; }
+.textLink { display: inline-flex; align-items: center; min-height: 36px; color: var(--brand-strong); font-size: 13px; font-weight: 650; text-decoration: none; }
+.error { margin: 13px 0; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--line)); background: var(--danger-soft); color: var(--danger); border-radius: 6px; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.receipt { padding: 24px 20px; }
+.resultIcon { display: grid; place-items: center; width: 40px; height: 40px; background: var(--brand-soft); color: var(--brand-strong); border-radius: 50%; margin-bottom: 13px; }
+.receipt > svg { margin-bottom: 12px; color: var(--brand-strong); }
+.receipt h1 { font-size: 23px; }
+.receipt > p { margin-top: 10px; color: var(--ink-soft); font-size: 13px; line-height: 1.6; }
+.receipt .reference { color: var(--ink-soft); font-size: 12px; }
+.reference code { overflow-wrap: anywhere; }
+.receipt .blocked { display: flex; align-items: center; gap: 7px; color: var(--brand-strong); }
+.receipt .blocked svg { flex-shrink: 0; }
+.receipt .error { color: var(--danger); }
+.resultLinks { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+.receipt > .textLink { margin-left: 12px; }
+.status { display: flex; gap: 7px; align-items: center; }
+.status svg, .spin { animation: spin 1s linear infinite; }
+.page :is(a, button, select, textarea, input):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+@keyframes appear { from { opacity: .6; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 480px) { .heading h1 { font-size: 23px; } .form, .receipt { padding: 15px; } .receipt h1 { font-size: 21px; } .receipt > .textLink { margin: 9px 0 0; display: flex; } .form footer { gap: 12px; justify-content: space-between; } }
+@media (prefers-reduced-motion: reduce) { .page, .status svg, .spin { animation: none; } .page * { transition: none; } }

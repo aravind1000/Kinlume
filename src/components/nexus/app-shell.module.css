@@ -1,0 +1,605 @@
+.shell {
+  --topbar-height: calc(56px + env(safe-area-inset-top, 0px));
+  --app-header-height: var(--topbar-height);
+  --app-main-padding-top: 20px;
+  --app-main-padding-bottom: 24px;
+  --app-workspace-height: calc(100dvh - var(--app-header-height) - var(--app-main-padding-top) - var(--app-main-padding-bottom));
+  background: var(--bg);
+}
+
+.shell :global(.topbar) {
+  position: fixed;
+  z-index: 65;
+  inset: 0 0 auto;
+  height: var(--topbar-height);
+  gap: 0;
+  padding: env(safe-area-inset-top, 0px) 0 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: none;
+}
+
+.headerInner {
+  display: flex;
+  width: min(100%, 1400px);
+  min-width: 0;
+  height: 100%;
+  align-items: center;
+  gap: 14px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 2.4vw, 38px);
+}
+
+.shell :global(.topbar-left) {
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: clamp(12px, 1.5vw, 20px);
+}
+
+.shell :global(.topbar-left .nexus-brand) {
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.shell :global(.topbar-left .nexus-mark) {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.shell :global(.topbar-left .nexus-wordmark) {
+  font-size: 17px;
+  letter-spacing: -.045em;
+}
+
+.shell :global(.topbar-search) {
+  min-width: 150px;
+  width: min(100%, 250px);
+  height: 36px;
+  gap: 8px;
+  border-color: transparent;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  font-size: 13px;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.shell :global(.topbar-search > span) { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell :global(.topbar-search > svg) { flex-shrink: 0; }
+.shell :global(.topbar-search[aria-expanded="true"]) { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+
+.shell :global(.topbar-search:hover) {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+.shell :global(.topbar-search kbd) {
+  padding: 1px 4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mastheadNavigation {
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.mastheadLink {
+  position: relative;
+  display: flex;
+  min-width: 68px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.mastheadLink::after {
+  position: absolute;
+  right: 7px;
+  bottom: 0;
+  left: 7px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--brand);
+  content: "";
+  transform: scaleX(0);
+  transition: transform 160ms ease;
+}
+
+.messageBadge {
+  position: absolute;
+  top: 3px;
+  left: calc(50% + 3px);
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  place-items: center;
+  padding: 0 4px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: #b24040;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mastheadLink:hover,
+.mastheadLink[aria-current="page"] {
+  background: var(--surface-muted);
+  color: var(--brand);
+}
+
+.mastheadLink[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.shell :global(.topbar-actions) {
+  flex: 0 0 auto;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.shell :global(.topbar-actions .icon-button) {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.shell :global(.topbar-actions .icon-button:hover) {
+  background: var(--surface-muted);
+  color: var(--brand);
+}
+
+.shell :global(.topbar-actions .icon-button[aria-current="page"]) { background: var(--brand-soft); color: var(--brand); }
+.shell :global(.notification-count-badge) { top: 1px; right: 1px; box-shadow: none; }
+
+.shell :global(.topbar-profile) {
+  flex-shrink: 0;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.shell :global(.topbar-profile .avatar) {
+  border-radius: 50%;
+}
+
+.shell :global(.topbar-profile[aria-current="page"]) { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+.shell :global(.topbar button:focus-visible), .shell :global(.topbar a:focus-visible),
+.searchDialog :is(a, button):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+.searchBackdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  overflow-y: auto;
+  padding: calc(var(--topbar-height) + 16px) max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: rgb(12 28 44 / 32%);
+  overscroll-behavior: contain;
+}
+
+.searchDialog {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: calc(100dvh - var(--topbar-height) - 40px - env(safe-area-inset-bottom, 0px));
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 18px 64px rgb(12 28 44 / 20%);
+  animation: menuEnter 140ms ease-out;
+}
+
+:global(:root[data-theme="dark"]) .searchBackdrop,
+:global(:root[data-theme="dark"]) .menuBackdrop { background: rgb(0 0 0 / 60%); }
+:global(:root[data-theme="dark"]) .searchDialog,
+:global(:root[data-theme="dark"]) .menuPanel { background: var(--surface-raised); box-shadow: var(--shadow-lg); }
+
+.searchInputWrap { display: flex; flex: 0 0 auto; align-items: center; min-height: 58px; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.searchInputWrap > svg { flex-shrink: 0; }
+.searchInputWrap input { flex: 1; min-width: 0; width: 100%; padding: 10px 0; border: 0; border-radius: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
+.searchInputWrap:focus-within { box-shadow: inset 0 -2px var(--brand); }
+.searchInputWrap input::placeholder { color: var(--muted); opacity: 1; }
+.searchClear, .searchClose { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 32px; min-height: 32px; border: 0; border-radius: 5px; background: var(--surface-muted); color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; }
+.searchClear { background: transparent; }
+.searchClear:hover, .searchClose:hover { background: var(--brand-soft); color: var(--brand); }
+.searchCategories { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 6px; padding: 12px 14px 10px; }
+.searchCategories a { display: inline-flex; min-height: 30px; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); font-size: 12px; font-weight: 550; transition: color 140ms ease, background 140ms ease, border-color 140ms ease; }
+.searchCategories a:hover { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); }
+.searchCategories svg { flex-shrink: 0; }
+/* One scroll owner keeps results reachable when a keyboard, zoom, or a short
+   landscape viewport leaves little room below the always-visible input. */
+.searchBody { min-height: 0; max-height: 460px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scroll-padding-block: 6px; }
+.searchBody :where(a, button) { scroll-margin-block: 6px; }
+.searchResults { min-width: 0; padding: 0 7px 7px; }
+.searchLabel { margin: 3px 7px 5px; color: var(--muted); font-size: 11px; font-weight: 650; }
+.searchResults button { display: flex; width: 100%; min-height: 38px; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 9px; border: 0; border-radius: 5px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 13px; text-align: left; cursor: pointer; transition: background 120ms ease, color 120ms ease; }
+.searchResults button[aria-selected="true"], .searchResults button:hover { background: var(--brand-soft); color: var(--brand); }
+.searchResults button span { display: flex; min-width: 0; align-items: center; gap: 10px; overflow-wrap: anywhere; }
+.searchResults button svg { flex-shrink: 0; }
+.searchEmpty { padding: 20px 10px; color: var(--muted); font-size: 13px; }
+.searchHint { flex: 0 0 auto; margin: 0; padding: 8px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; }
+.searchFooter { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 14px; background: var(--surface-muted); color: var(--muted); font-size: 10px; }
+.searchFooter span, .searchFooter a { display: inline-flex; min-height: 24px; align-items: center; gap: 5px; }
+.searchFooter a { color: var(--brand); font-size: 11px; font-weight: 650; }
+.searchFooter a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.searchFooter kbd { padding: 1px 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--ink-soft); }
+
+
+.moreButton { border: 0; background: transparent; cursor: pointer; }
+.moreButton[aria-expanded="true"] { color: var(--brand); background: var(--brand-soft); }
+.moreButton[data-active="true"] { color: var(--brand); }
+.moreButton[data-active="true"]::after { transform: scaleX(1); }
+
+.menuBackdrop {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  overflow-y: auto;
+  background: rgb(12 28 44 / 22%);
+  overscroll-behavior: contain;
+}
+.menuPanel {
+  display: flex;
+  flex-direction: column;
+  width: min(440px, calc(100% - 48px));
+  max-height: calc(100dvh - var(--topbar-height) - 32px - env(safe-area-inset-bottom, 0px));
+  margin: calc(var(--topbar-height) + 8px) max(24px, env(safe-area-inset-right, 0px)) 24px auto;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 18px 60px rgb(12 28 44 / 18%);
+  animation: menuEnter 140ms ease-out;
+}
+.menuHeading { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px 14px; border-bottom: 1px solid var(--line); }
+.menuHeading > div { min-width: 0; }
+.menuHeading h2 { margin: 0; color: var(--ink); font: 650 19px/1.3 var(--font-display); letter-spacing: -.025em; }
+.menuHeading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.menuHeading :global(.icon-button) { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; }
+.menuBody { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 6px; padding: 16px; scrollbar-width: thin; }
+.menuBody :where(a, button) { scroll-margin-block: 6px; }
+.mobileQuickActions { display: none; }
+.quickAction { display: inline-flex; width: 100%; min-width: 0; height: auto; min-height: 44px; align-items: center; justify-content: flex-start; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-muted); color: var(--ink-soft); font: 500 12px/1.4 var(--font-display); text-align: left; cursor: pointer; }
+.quickAction svg { flex-shrink: 0; }
+.quickAction span:not(:global(.sr-only)) { min-width: 0; overflow-wrap: anywhere; }
+.quickAction:hover, .quickAction[aria-current="page"] { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+.menuNavigation { display: grid; gap: 16px; }
+.feedLink { display: flex; min-width: 0; min-height: 58px; align-items: center; gap: 11px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-muted); color: var(--ink-soft); transition: background 140ms ease, border-color 140ms ease, color 140ms ease; }
+.feedLink > svg { flex-shrink: 0; color: var(--muted); }
+.feedLinkCopy { display: grid; flex: 1; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.feedLinkCopy strong { color: var(--ink); font: 600 14px/1.4 var(--font-display); }
+.feedLinkCopy > span { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.feedLink:hover, .feedLink[aria-current="page"] { border-color: var(--brand); background: var(--brand-soft); }
+.feedLink:hover strong, .feedLink[aria-current="page"] strong { color: var(--brand-strong); }
+.menuGroup { min-width: 0; }
+.menuGroup + .menuGroup { padding-top: 14px; border-top: 1px solid var(--line); }
+.menuGroup h3 { margin: 0 5px 8px; color: var(--ink-soft); font: 600 12px/1.5 var(--font-display); }
+.menuGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.menuItem { position: relative; display: flex; min-width: 0; min-height: 82px; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 7px 3px; border: 1px solid transparent; border-radius: 8px; color: var(--ink-soft); font: 500 12px/1.4 var(--font-display); text-align: center; transition: background 140ms ease, border-color 140ms ease, color 140ms ease; }
+.menuIcon { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-muted); color: var(--brand-strong); transition: background 140ms ease, border-color 140ms ease; }
+.menuGroup + .menuGroup .menuIcon { color: var(--teal); }
+.menuItemLabel { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.menuItem:hover, .menuItemActive { border-color: color-mix(in srgb, var(--brand) 22%, var(--line)); background: var(--brand-soft); color: var(--brand-strong); }
+.menuItem:hover .menuIcon, .menuItemActive .menuIcon { border-color: transparent; background: var(--surface); }
+.menuItemActive { font-weight: 650; }
+.menuItemActive::after { position: absolute; top: 6px; right: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--brand); content: ""; }
+.menuFooter { margin-top: 16px; padding: 10px 4px 0; border-top: 1px solid var(--line); }
+.accountActions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.accountActions a, .accountActions button { display: flex; min-width: 0; min-height: 46px; align-items: center; justify-content: center; flex-direction: column; gap: 5px; padding: 6px 4px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-soft); font: 500 11px/1.4 var(--font-display); text-align: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+.accountActions a:hover, .accountActions button:hover { color: var(--brand); background: var(--surface-muted); }
+.accountActions button:disabled { cursor: wait; opacity: .65; }
+.logoutError { margin: 10px 4px 0; color: var(--danger); font-size: 12px; }
+@keyframes menuEnter { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+.shell :global(.app-column) {
+  margin-left: 0;
+  padding-top: var(--topbar-height);
+}
+
+.shell :global(.app-main) {
+  width: min(100%, 1400px);
+  padding: var(--app-main-padding-top) clamp(20px, 2.4vw, 38px) var(--app-main-padding-bottom);
+}
+
+/* Let grid/flex content shrink rather than widen the document. Keep overflow
+   local to intentional tables and carousels, never hide an entire page. */
+.shell :global(.app-main) :where(main, section, article, aside, form) { min-width: 0; }
+.shell :global(.app-main) :where(img, video, canvas) { max-width: 100%; }
+.shell :global(.app-main) :where(input, select, textarea) { max-width: 100%; }
+.shell :global(.admin-table-scroll) { max-width: 100%; overscroll-behavior-x: contain; }
+.shell :global(.admin-table > header) { flex-wrap: wrap; }
+.shell :global(.admin-table > header label) { min-width: 0; max-width: 100%; }
+.shell :global(.admin-table > header input) { min-width: 0; }
+
+@media (min-width: 901px) and (max-width: 1150px) {
+  .headerInner {
+    gap: 12px;
+    padding-inline: 18px;
+  }
+
+  .shell :global(.topbar-left) {
+    gap: 14px;
+  }
+
+  .shell :global(.topbar-left .nexus-wordmark) {
+    display: none;
+  }
+
+  .shell :global(.topbar-search) {
+    min-width: 132px;
+    max-width: 230px;
+  }
+
+  .shell :global(.topbar-search kbd) {
+    display: none;
+  }
+
+  .mastheadLink {
+    min-width: 65px;
+    padding-inline: 7px;
+    font-size: 10px;
+  }
+
+  .shell :global(.topbar-actions) {
+    gap: 4px;
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .shell {
+    --topbar-height: calc(56px + env(safe-area-inset-top, 0px));
+    --app-main-padding-top: 16px;
+    --app-main-padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .headerInner {
+    gap: 12px;
+    padding: 0 18px;
+  }
+
+  .shell :global(.topbar-left) {
+    gap: 12px;
+  }
+
+  .shell :global(.topbar-left .nexus-wordmark) {
+    display: none;
+  }
+
+  .shell :global(.topbar-search) {
+    min-width: 0;
+    width: min(100%, 300px);
+  }
+
+  .mastheadNavigation {
+    flex: 0 0 auto;
+    height: 40px;
+  }
+
+  .mastheadLink {
+    display: none;
+  }
+
+  .shell .requestsLink {
+    display: flex;
+    min-width: 40px;
+    width: 40px;
+    padding: 0;
+    border-radius: 8px;
+  }
+
+  .requestsLink span,
+  .requestsLink::after {
+    display: none;
+  }
+
+  .shell :global(.topbar-actions) {
+    gap: 5px;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .moreButton { display: flex; min-width: 42px; padding: 0 4px; border-radius: 8px; }
+
+  .shell :global(.app-column) {
+    margin-left: 0;
+  }
+
+  .shell :global(.app-main) {
+    padding: var(--app-main-padding-top) 22px var(--app-main-padding-bottom);
+  }
+
+  .shell :global(.mobile-bottom-nav) {
+    position: fixed;
+    z-index: 65;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: calc(68px + env(safe-area-inset-bottom));
+    padding: 7px max(6px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: none;
+  }
+
+  .shell :global(.mobile-bottom-nav a) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .shell :global(.mobile-bottom-nav a.is-active) {
+    color: var(--brand);
+  }
+
+  .shell :global(.mobile-bottom-nav a.is-active::before) {
+    position: absolute;
+    z-index: -1;
+    top: 1px;
+    width: 52px;
+    height: 46px;
+    border-radius: 10px;
+    background: var(--brand-soft);
+    content: "";
+  }
+}
+
+@media (max-width: 600px) {
+  .headerInner {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) repeat(3, 44px);
+    gap: 4px;
+  }
+
+  /* Keep the brand visible, then search, More, notifications, and profile.
+     Secondary actions live in More instead of squeezing the search label. */
+  .shell :global(.topbar-left),
+  .mastheadNavigation,
+  .shell :global(.topbar-actions) {
+    display: contents;
+  }
+
+  .shell .requestsLink,
+  .shell .headerTheme {
+    display: none;
+  }
+
+  .shell :global(.topbar-search) {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    height: 44px;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0 12px;
+    text-align: left;
+  }
+
+  .shell :global(.topbar-search) .searchBrand,
+  .shell :global(.topbar-search kbd) {
+    display: none;
+  }
+
+  .shell :global(.topbar-left .nexus-brand),
+  .shell .moreButton,
+  .shell :global(.topbar-actions .notification-button),
+  .shell :global(.topbar-profile) {
+    display: inline-flex;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shell .moreButton { border-radius: 6px; }
+  .shell .moreButton > span { display: none; }
+  .shell .moreButton[data-mobile-active="true"] { color: var(--brand); background: var(--brand-soft); }
+  .mobileQuickActions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+
+  .searchBackdrop { padding: calc(var(--topbar-height) + 8px) max(10px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); }
+  .searchDialog { max-height: calc(100dvh - var(--topbar-height) - 24px - env(safe-area-inset-bottom, 0px)); }
+  .searchInputWrap { min-height: 54px; gap: 7px; padding-inline: 10px; }
+  .searchInputWrap input { font-size: 16px; }
+  .searchCategories { gap: 5px; padding: 10px; }
+  .searchCategories a { min-height: 34px; padding-inline: 8px; font-size: 11px; }
+  .searchResults button { min-height: 42px; }
+  .searchFooter { padding-inline: 10px; }
+  .searchFooter > span { display: none; }
+  .searchFooter a { min-height: 30px; }
+
+  .shell :global(.app-main) {
+    padding: var(--app-main-padding-top) 14px var(--app-main-padding-bottom);
+  }
+
+}
+
+@media (max-width: 360px) {
+  .searchCategories a svg { display: none; }
+}
+
+@media (max-height: 480px) {
+  .searchBackdrop { padding: calc(8px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); }
+  .searchDialog { max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+}
+
+
+@media (max-width: 600px) {
+  .menuPanel { width: calc(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); max-height: calc(100dvh - var(--topbar-height) - 24px - env(safe-area-inset-bottom, 0px)); margin: calc(var(--topbar-height) + 8px) calc(12px + env(safe-area-inset-right, 0px)) 16px calc(12px + env(safe-area-inset-left, 0px)); border-radius: 12px; }
+  .menuHeading { gap: 10px; padding: 14px 16px 12px; }
+  .menuHeading h2 { font-size: 18px; }
+  .menuBody { padding: 12px; }
+  .menuNavigation { gap: 12px; }
+  .menuGroup + .menuGroup { padding-top: 12px; }
+  .menuGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .menuItem { min-height: 52px; flex-direction: row; justify-content: flex-start; gap: 8px; padding: 7px 5px; text-align: left; }
+  .menuIcon { width: 32px; height: 32px; flex-basis: 32px; border-radius: 8px; }
+  .menuIcon svg { width: 19px; height: 19px; }
+  .menuFooter { margin-top: 12px; }
+}
+
+/* Notches and landscape cutouts must not cover the header or page controls. */
+.headerInner {
+  padding-left: max(clamp(10px, 2.4vw, 38px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(10px, 2.4vw, 38px), env(safe-area-inset-right, 0px));
+}
+.shell :global(.app-main) {
+  padding-left: max(clamp(14px, 2.4vw, 38px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(14px, 2.4vw, 38px), env(safe-area-inset-right, 0px));
+}
+
+@media (pointer: coarse) {
+  .shell :global(.topbar-search), .shell .requestsLink, .moreButton,
+  .shell :global(.topbar-actions .icon-button), .shell :global(.topbar-profile),
+  .menuHeading :global(.icon-button), .searchClear, .searchClose {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .shell :global(.topbar-profile) { display: inline-flex; align-items: center; justify-content: center; }
+  .searchCategories a, .searchResults button { min-height: 44px; }
+  .searchInputWrap input { font-size: 16px; }
+  .shell :global(.topbar-search) { flex-shrink: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuPanel, .searchDialog { animation: none; }
+  .menuItem, .menuIcon, .feedLink, .accountActions a, .accountActions button { transition: none; }
+  .searchCategories a,
+  .searchResults button,
+  .mastheadLink,
+  .mastheadLink::after,
+  .shell :global(.topbar-search) {
+    transition: none;
+  }
+}

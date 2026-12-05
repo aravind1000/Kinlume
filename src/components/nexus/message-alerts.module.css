@@ -1,0 +1,16 @@
+.toast { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 90; display: flex; align-items: flex-start; gap: 12px; width: min(340px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 8px 32px rgb(0 0 0 / .13); animation: appear 150ms ease-out; }
+.toast > svg { flex-shrink: 0; color: var(--brand-strong); }
+.toast > div { flex: 1; min-width: 0; }
+.toast p { margin: 0 0 6px; font-weight: 650; font-size: 14px; }
+.toast a { font-size: 12px; font-weight: 600; }
+.toast .preferencesLink { display: block; margin-top: 6px; font-weight: 400; color: var(--muted); }
+.toast button { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.toast button:hover { background: var(--surface-muted); }
+.soundPreference { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.soundPreference strong { font-size: 13px; }
+.soundPreference p, .soundPreference small { margin: 4px 0 0; max-width: 580px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.soundPreference button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 12px; }
+.soundPreference button[aria-pressed="true"] { color: var(--brand-strong); border-color: currentColor; }
+@keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) { .toast { bottom: calc(82px + env(safe-area-inset-bottom)); } .soundPreference { align-items: flex-start; gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }

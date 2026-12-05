@@ -1,0 +1,27 @@
+.login { display: grid; gap: 8px; padding-top: 4px; }
+.login > button { width: 100%; }
+.login p, .hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.section { display: grid; gap: 12px; min-width: 0; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.section header { display: flex; align-items: flex-start; gap: 9px; }
+.section header > svg { margin-top: 3px; flex-shrink: 0; color: var(--muted); }
+.section h3 { margin: 0; font-size: 15px; line-height: 23px; }
+.section header p, .content > p { margin: 3px 0 0; font-size: 13px; line-height: 21px; color: var(--muted); }
+.section > button { justify-self: start; }
+.content { display: grid; gap: 12px; }
+.list { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; }
+.list li { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.list li > svg { flex-shrink: 0; color: var(--muted); }
+.list li > div { flex: 1; min-width: 0; }
+.list strong { display: block; overflow-wrap: anywhere; font-size: 13px; }
+.list small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.enroll { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+.enroll label { display: grid; gap: 5px; width: min(100%, 280px); font-size: 12px; font-weight: 600; }
+.enroll input { width: 100%; min-width: 0; min-height: 38px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 14px; }
+.reload { justify-self: start; padding: 4px 0; border: 0; background: none; color: var(--brand-strong); cursor: pointer; font-size: 12px; font-weight: 600; }
+.content .notice { color: var(--brand-strong); }
+.error.error { padding: 9px 11px; margin: 0; border: 1px solid var(--danger); border-radius: 6px; background: var(--danger-soft); color: var(--danger); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.dialog { display: grid; gap: 14px; padding: 20px; font-size: 13px; line-height: 1.6; }
+.dialog footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.spin { animation: spin 900ms linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 559px) { .section { padding: 15px; }.enroll input { font-size: 16px; }.list li { flex-wrap: wrap; }.list li > button { margin-left: 27px; }.dialog footer { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }

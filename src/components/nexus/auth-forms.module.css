@@ -1,0 +1,35 @@
+.inlineAction {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-strong);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inlineAction:hover,
+.inlineAction:focus-visible {
+  color: var(--ink);
+}
+
+.steps { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 22px; padding: 0 0 16px; border-bottom: 1px solid var(--line); list-style: none; }
+.steps li { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 550; white-space: nowrap; }
+.steps li > span { display: grid; width: 20px; height: 20px; flex-shrink: 0; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 10px; }
+.steps li[aria-current="step"] { color: var(--brand); font-weight: 700; }
+.steps li[aria-current="step"] > span { border-color: var(--brand); background: var(--brand); color: var(--surface); }
+.signupForm .contextNotice { display: block; background: var(--surface-muted); color: var(--muted); }
+.signupForm :global(.password-strength) { margin-top: -5px; }
+.signupForm :global(.password-strength small) { font-size: 10px; line-height: 1.5; }
+.requirements { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: -4px 0 0; padding: 0; list-style: none; }
+.requirements li { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.requirements svg { flex-shrink: 0; }
+.requirements li[data-met="true"] { color: var(--success); }
+.consent { display: grid; min-width: 0; gap: 10px; margin: 0; padding: 13px 0 0; border: 0; border-top: 1px solid var(--line); }
+.consent legend { padding: 0 7px 0 0; color: var(--ink-soft); font-size: 11px; font-weight: 600; }
+.consent:disabled { opacity: .7; }
+.consent a { display: inline-block; white-space: nowrap; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 360px) { .steps { gap: 5px; } .steps li { gap: 4px; font-size: 9px; } }

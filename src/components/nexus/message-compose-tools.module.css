@@ -1,0 +1,28 @@
+.dialogBody { display: grid; gap: 16px; min-width: 0; padding: 16px 20px 20px; }
+.search { display: flex; min-height: 44px; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-muted); color: var(--muted); }
+.search:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+.search svg { flex: 0 0 auto; }
+.search input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: 13px; }
+.emojiTrigger { flex: 0 0 auto; }
+.emojiGrid { display: grid; max-height: min(360px, 45dvh); grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 5px; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 4px; padding: 3px; }
+.emojiGrid button { display: grid; min-width: 0; min-height: 44px; place-items: center; border: 1px solid transparent; border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 25px; line-height: 1; cursor: pointer; transition: background 120ms ease, border-color 120ms ease; }
+.emojiGrid button:hover { border-color: var(--line); background: var(--surface-muted); }
+.emojiGrid button:focus-visible, .recipient:focus-visible, .connectionHelp a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.keyboardHint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.recipients { display: grid; max-height: min(390px, 48dvh); gap: 2px; overflow-y: auto; margin: 0; padding: 3px; list-style: none; }
+.recipient { display: flex; width: 100%; min-height: 74px; align-items: center; gap: 12px; padding: 12px 9px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; transition: background 120ms ease; }
+.recipient:hover { background: var(--surface-muted); }
+.recipient > svg { flex: 0 0 auto; color: var(--muted); }
+.recipient :global(.avatar) { flex: 0 0 auto; }
+.recipientText { display: grid; flex: 1; min-width: 0; gap: 4px; }
+.recipientText strong { overflow: hidden; font-size: 14px; font-weight: 650; line-height: 1.35; text-overflow: ellipsis; }
+.recipientText > span { display: -webkit-box; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.empty { display: grid; justify-items: center; gap: 10px; margin: 0; padding: 28px 18px; color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; }
+.empty strong { color: var(--ink); font-size: 15px; }
+.empty p { max-width: 330px; margin: 0; }
+.connectionHelp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.5; }
+.connectionHelp a { display: inline-flex; align-items: center; gap: 4px; color: var(--brand); font-weight: 650; text-decoration: none; }
+.connectionHelp a:hover { text-decoration: underline; }
+@media (max-width: 480px) { .dialogBody { padding: 12px 14px 16px; } }
+@media (any-pointer: coarse) { .search input { font-size: 16px; } .connectionHelp a { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .emojiGrid button, .recipient { transition: none; } }

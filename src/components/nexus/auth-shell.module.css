@@ -1,0 +1,78 @@
+.layout:global(.auth-layout) { display: flex; min-height: 100svh; flex-direction: column; background: var(--bg); }
+.header { display: flex; width: min(1080px, 100%); min-height: 64px; margin: 0 auto; padding: 12px 28px; align-items: center; justify-content: space-between; gap: 16px; }
+.header > a:last-child { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.header > a:last-child:hover { color: var(--brand); }
+.body { display: grid; grid-template-columns: minmax(0, 310px) minmax(0, 440px); width: min(870px, 100%); flex: 1; align-items: center; justify-content: center; gap: 60px; margin: 0 auto; padding: 12px 28px 20px; }
+.aside { min-width: 0; padding: 10px 0; }
+.copy > span { display: block; margin-bottom: 15px; color: var(--brand); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.copy h2 { margin: 0 0 17px; font-family: inherit; font-size: 35px; font-weight: 600; letter-spacing: -.04em; line-height: 1.15; }
+.copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.illustration { max-width: 285px; margin: 8px auto 2px; }
+.layout .illustration :global([data-orbit-stage]) { height: 164px; }
+.benefits { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.benefits li { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.benefits svg { flex-shrink: 0; margin-top: 2px; color: var(--brand); }
+.main:global(.auth-main) { display: block; min-width: 0; min-height: 0; padding: 0; overflow: visible; background: transparent; }
+.formContent { min-width: 0; width: 100%; }
+.layout .formContent :global(.auth-card) { width: 100%; min-width: 0; max-width: 100%; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 2px 5px rgb(0 0 0 / .025); animation: enter 180ms ease-out; }
+.layout :global(.auth-heading) { margin-bottom: 16px; }
+.layout :global(.auth-heading > span) { color: var(--brand); font-size: 10px; letter-spacing: .045em; }
+.layout :global(.auth-heading h1) { margin-bottom: 8px; font-family: inherit; font-size: 27px; font-weight: 650; line-height: 1.22; letter-spacing: -.03em; }
+.layout :global(.auth-heading p) { font-size: 12px; line-height: 1.65; }
+.layout :global(.auth-form) { min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.layout :global(.field-pair) { min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.layout :global(.field) { min-width: 0; gap: 6px; }
+.layout :global(.field > span:first-child) { color: var(--ink-soft); font-size: 12px; font-weight: 600; }
+.layout :global(.input-with-icon) { min-width: 0; min-height: 43px; gap: 8px; padding-inline: 10px; border-radius: 6px; background: var(--surface); }
+.layout :global(.input-with-icon > svg) { flex-shrink: 0; width: 15px; height: 15px; }
+.layout :global(.input-with-icon input) { width: 100%; min-height: 41px; font-size: 14px; }
+.layout :global(.input-with-icon button) { min-width: 30px; min-height: 30px; }
+.layout :global(.auth-submit) { min-height: 44px; border-radius: 24px; font-size: 13px; }
+.layout :global(.auth-switch) { padding-top: 3px; font-size: 12px; }
+.layout :global(.checkbox-field) { color: var(--muted); font-size: 11px; line-height: 1.65; }
+.layout :global(.checkbox-field input) { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; }
+.layout :global(.form-row) { font-size: 12px; }
+.layout :global(.field-error) { font-size: 11px; line-height: 1.5; }
+.layout :global(.form-notice) { padding: 9px 10px; border-radius: 6px; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.layout :global(.auth-success) { padding-block: 10px; }
+.layout :global(.auth-success h2) { font-family: inherit; font-size: 24px; font-weight: 650; }
+.layout :global(.auth-success p) { font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.layout :global(.auth-form-placeholder) { min-height: 290px; padding: 16px; border-radius: 6px; font-size: 12px; }
+.footer { display: flex; width: min(1024px, calc(100% - 56px)); flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 0 auto; padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.footer a:hover { color: var(--brand); text-decoration: underline; }
+@keyframes enter { from { opacity: .5; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .body { width: min(500px, 100%); grid-template-columns: minmax(0, 1fr); padding-top: 8px; gap: 0; }
+  .aside { display: none; }
+  .header { min-height: 64px; }
+}
+@media (max-width: 520px) {
+  .layout:global(.auth-layout) { background: var(--surface); }
+  .header { padding: 13px 20px; }
+  .header > a:last-child { font-size: 11px; }
+  .body { align-items: start; padding: 12px 22px 20px; }
+  .layout .formContent :global(.auth-card) { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .layout :global(.input-with-icon input) { font-size: 16px; }
+  .footer { width: calc(100% - 44px); font-size: 10px; }
+}
+@media (max-width: 360px) {
+  .header { padding-inline: 16px; }
+  .header :global(.nexus-wordmark) { font-size: 16px; }
+  .body { padding: 10px 16px 18px; }
+  .layout :global(.auth-heading h1) { font-size: 25px; }
+  .layout :global(.input-with-icon) { gap: 5px; padding-inline: 8px; }
+  .layout :global(.field-pair .input-with-icon > svg) { display: none; }
+  .footer { width: calc(100% - 32px); }
+}
+@media (max-width: 420px) {
+  .layout :global(.field-pair) { grid-template-columns: minmax(0, 1fr); }
+}
+.layout:global(.auth-layout) { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+@media (pointer: coarse) {
+  .layout :global(.input-with-icon input) { font-size: 16px; min-height: 44px; }
+  .layout :global(.input-with-icon button) { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layout .formContent :global(.auth-card) { animation: none; }
+}

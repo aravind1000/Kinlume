@@ -1,0 +1,64 @@
+.popover {
+  position: fixed;
+  inset: auto;
+  z-index: 110;
+  width: max-content;
+  height: fit-content;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 16%);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  visibility: hidden;
+  font-family: inherit;
+}
+
+.popover[data-popover-positioned="true"] { visibility: visible; }
+.popover::backdrop { background: transparent; pointer-events: none; }
+
+.actionMenu {
+  display: flex;
+  width: 216px;
+  padding: 4px;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.actionMenu [role="menuitem"] {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.actionMenu [role="menuitem"] svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.actionMenu [role="menuitem"] > span { min-width: 0; font: inherit; color: inherit; overflow-wrap: anywhere; }
+.actionMenu [role="menuitem"]:is(:hover, :focus-visible) { background: var(--surface-muted); color: var(--ink); outline: none; }
+.actionMenu [role="menuitem"]:focus-visible { box-shadow: inset 0 0 0 2px var(--brand); }
+.actionMenu [role="menuitem"]:global(.danger) { color: var(--danger); }
+.actionMenu [role="menuitem"]:disabled { opacity: .45; cursor: not-allowed; }
+
+@media (pointer: coarse), (max-width: 700px) {
+  .actionMenu [role="menuitem"] { min-height: 44px; }
+}

@@ -1,0 +1,81 @@
+.section { width: min(1120px, calc(100% - 64px)); margin: 0 auto; padding: 32px 0; scroll-margin-top: 84px; }
+.heading { max-width: 660px; margin-bottom: 20px; }
+.eyebrow { display: block; color: var(--brand); font-size: 12px; font-weight: 650; margin-bottom: 8px; }
+.heading h2 { margin: 0 0 10px; font-size: clamp(23px, 2.5vw, 30px); line-height: 1.2; letter-spacing: -.7px; }
+.heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.regionBar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 14px; }
+.regionBar > p, .modeNote { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.modeNote { margin-bottom: 14px; }
+.notice { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 14px; padding: 10px 12px; background: var(--surface-muted); border: 1px solid var(--line); border-radius: 8px; }
+.notice p { flex: 1 1 260px; margin: 0; color: var(--muted); font-size: 12px; }
+.notice button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 10px; border-radius: 6px; color: var(--brand); background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 600; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.card { min-width: 0; display: flex; flex-direction: column; padding: 18px 16px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.featured { border-top: 3px solid var(--brand); padding-top: 16px; }
+.cardHeading { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
+.cardHeading h3 { margin: 0; font-size: 18px; line-height: 1.35; letter-spacing: -.35px; }
+.cardHeading > span { padding: 2px 6px; border-radius: 4px; color: var(--muted); background: var(--surface-muted); font-size: 10px; font-weight: 600; }
+.description { margin: 0 0 14px; min-height: 39px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.amount { color: var(--ink); font-size: 23px; font-weight: 650; letter-spacing: -.5px; line-height: 1.35; margin-bottom: 14px; overflow-wrap: anywhere; }
+.amount small { display: block; margin-top: 3px; font-size: 11px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.highlights { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 7px; }
+.highlights li { display: flex; align-items: flex-start; gap: 6px; font-size: 11px; line-height: 1.5; color: var(--ink-soft); }
+.highlights svg { color: var(--brand); margin-top: 1px; }
+.futureNote { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 16px; }
+.actions { margin-top: auto; display: grid; justify-items: start; gap: 7px; }
+.actions p { margin: 0; font-size: 10px; line-height: 1.5; color: var(--muted); }
+.cta { display: flex; width: 100%; align-items: center; justify-content: center; gap: 5px; min-height: 38px; padding: 7px 9px; border: 1px solid var(--brand); border-radius: 7px; font-size: 11px; line-height: 1.5; font-weight: 650; color: var(--brand); text-align: center; transition: background .16s ease; }
+.cta:hover { background: var(--brand-soft); }
+.primary { color: var(--surface); background: var(--brand); }
+.primary:hover { color: var(--surface); background: var(--brand-strong); }
+.login { display: inline-flex; align-items: center; min-height: 26px; color: var(--brand); font-size: 10px; }
+.login:hover { text-decoration: underline; }
+.comparison { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.comparison summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; min-height: 44px; padding: 10px 14px; color: var(--ink-soft); font-size: 12px; font-weight: 600; cursor: pointer; }
+.comparison summary::-webkit-details-marker { display: none; }
+.comparison summary svg { transition: transform .16s ease; }
+.comparison[open] summary svg { transform: rotate(180deg); }
+.comparison[open] summary { border-bottom: 1px solid var(--line); }
+.comparisonGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.comparisonPlan { min-width: 0; padding: 16px; }
+.comparisonPlan + .comparisonPlan { border-left: 1px solid var(--line); }
+.comparisonPlan h3 { margin: 0 0 10px; font-size: 13px; }
+.comparisonPlan dl { margin: 0; display: grid; gap: 8px; }
+.comparisonPlan dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 11px; line-height: 1.5; }
+.comparisonPlan dt { color: var(--muted); }
+.comparisonPlan dd { margin: 0; font-weight: 600; }
+.footnote { margin: 12px 0 0; font-size: 11px; line-height: 1.65; color: var(--muted); }
+.section :is(a, button, summary):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { padding: 16px; }
+  .featured { padding-top: 14px; }
+  .description { min-height: 0; }
+  .cta { font-size: 12px; }
+}
+@media (max-width: 800px) {
+  .section { width: calc(100% - 40px); }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  .comparisonGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparisonPlan:nth-child(odd) { border-left: 0; }
+  .comparisonPlan:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .section { width: calc(100% - 32px); padding: 24px 0; }
+  .heading h2 { font-size: 23px; }
+  .grid { grid-template-columns: 1fr; gap: 10px; }
+  .card { position: relative; padding: 15px; }
+  .description { margin-bottom: 10px; max-width: 250px; }
+  .amount { font-size: 21px; margin-bottom: 10px; }
+  .highlights { display: flex; flex-wrap: wrap; column-gap: 16px; margin-bottom: 12px; }
+  .actions { grid-template-columns: 1fr; width: 100%; }
+  .actions p, .login { font-size: 11px; }
+  .login { min-height: 30px; }
+  .comparisonGrid { grid-template-columns: 1fr; }
+  .comparisonPlan + .comparisonPlan { border-left: 0; border-top: 1px solid var(--line); }
+  .comparisonPlan dl > div { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section *, .section *::before, .section *::after { transition: none; }
+}

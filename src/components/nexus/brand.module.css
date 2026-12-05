@@ -1,0 +1,35 @@
+.brand:global(.nexus-brand) {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand:global(.nexus-brand) > .mark:global(.nexus-mark) {
+  flex-shrink: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--brand);
+  box-shadow: none;
+}
+
+.brand > .mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.far { fill: #438de3; }
+.near { fill: #0a66c2; }
+
+:global(:root[data-theme="dark"]) .far { fill: #a3ccff; }
+:global(:root[data-theme="dark"]) .near { fill: #70b5f9; }
+
+.brand > .wordmark {
+  font-weight: 750;
+  letter-spacing: -.04em;
+  text-transform: none;
+}
+
+@media (forced-colors: active) {
+  .far, .near { fill: LinkText; }
+}

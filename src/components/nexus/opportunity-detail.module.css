@@ -1,0 +1,247 @@
+.page {
+  width: 100%;
+  max-width: 1120px;
+  min-width: 0;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page h4,
+.page button,
+.page input,
+.page select,
+.page textarea {
+  font-family: var(--font-display);
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page h4,
+.page p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.page svg { flex-shrink: 0; }
+
+.back {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+  transition: color 160ms ease;
+}
+
+.back:hover { color: var(--brand); }
+
+.hero,
+.about,
+.actionCard,
+.applications {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.hero {
+  position: relative;
+  padding: 28px 32px;
+  border-top: 3px solid var(--brand);
+  animation: enter 220ms ease-out both;
+}
+
+.heroTop,
+.heroBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.opportunityType {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--brand-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.hero h1 {
+  max-width: 880px;
+  margin: 20px 0;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.location { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.location span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr); gap: 20px; align-items: start; }
+.about { padding: 28px 32px; }
+.sectionHeading { display: grid; gap: 8px; }
+.sectionHeading h2 { display: flex; align-items: center; gap: 9px; font-size: 18px; line-height: 1.4; font-weight: 650; letter-spacing: -.025em; }
+.sectionHeading > p { color: var(--muted); font-size: 13px; line-height: 1.65; }
+.description { padding-top: 24px; white-space: pre-wrap; color: var(--ink-soft); font-size: 14px; line-height: 1.9; }
+.skills { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.skills h3 { font-size: 13px; font-weight: 650; }
+.skills > div { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+
+.page :global(.tag) { max-width: 100%; font-family: inherit; font-size: 11px; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; border-radius: 6px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 28px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.facts dt { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.facts dd { margin: 0; color: var(--ink); font-size: 13px; line-height: 1.6; font-weight: 600; overflow-wrap: anywhere; }
+
+.actionCard { display: grid; gap: 20px; padding: 26px; animation: enter 260ms ease-out both; }
+.actionIcon { display: grid; place-items: center; width: 44px; height: 44px; color: var(--brand-strong); background: var(--brand-soft); border-radius: 12px; }
+.actionCard h2 { font-size: 17px; }
+.applyForm { display: grid; gap: 20px; }
+.field { display: grid; min-width: 0; gap: 9px; }
+.field > span { font-size: 12px; line-height: 1.5; font-weight: 600; }
+.field > span small { font-size: inherit; font-weight: 400; color: var(--muted); }
+.field > small { font-size: 11px; line-height: 1.6; color: var(--muted); }
+.field select,
+.field textarea { width: 100%; min-width: 0; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13px; line-height: 1.65; }
+.field select { min-height: 42px; padding: 9px 32px 9px 12px; }
+.field textarea { display: block; min-height: 150px; max-height: 450px; padding: 12px; resize: vertical; }
+.field textarea::placeholder { color: var(--muted); }
+.characterCount { margin-top: -13px; text-align: right; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.page :global(.button) { min-height: 42px; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; line-height: 1.45; white-space: normal; transition: background 160ms ease, border-color 160ms ease, color 160ms ease; }
+.page :global(.button):hover { transform: none; }
+.actionCard :global(.button) { width: 100%; }
+.applicationState { display: flex; }
+.applicationMessage { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+.applications { padding: 28px 32px; }
+.applications > :global(.form-notice) { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.applicantList { display: grid; margin-top: 24px; }
+.applicant { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 32px; padding: 24px 0; border-top: 1px solid var(--line); }
+.applicant:last-child { padding-bottom: 0; }
+.applicantContent { display: grid; gap: 16px; min-width: 0; }
+.applicantIdentity { display: grid; gap: 6px; }
+.applicantIdentity > a { display: inline-flex; align-items: center; width: fit-content; gap: 5px; color: var(--brand-strong); font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+.applicantIdentity > a:hover { text-decoration: underline; }
+.applicantIdentity > p { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.applicantIdentity > small { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.applicant .field { align-content: start; }
+.emptyApplications { display: flex; align-items: center; gap: 16px; margin-top: 24px; padding: 24px; border: 1px dashed var(--line-strong); border-radius: 10px; background: var(--surface-muted); color: var(--muted); }
+.emptyApplications p { max-width: 500px; font-size: 13px; line-height: 1.7; }
+
+@keyframes enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 900px) {
+  .hero { padding: 24px; }
+  .layout { grid-template-columns: minmax(0, 1.3fr) minmax(275px, 1fr); gap: 16px; }
+  .about, .applications { padding: 24px; }
+  .actionCard { padding: 22px; }
+  .facts { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 700px) {
+  .page { gap: 14px; }
+  .back { min-height: 32px; font-size: 12px; }
+  .hero { padding: 20px; border-radius: 12px; }
+  .hero h1 { font-size: 25px; margin: 18px 0; }
+  .heroBottom { align-items: flex-start; flex-direction: column; }
+  .heroTop { gap: 10px; }
+  .opportunityType { font-size: 10px; letter-spacing: .06em; }
+  .location { gap: 10px 16px; }
+  .location span { font-size: 12px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .about, .actionCard, .applications { padding: 22px 20px; border-radius: 12px; }
+  .sectionHeading h2 { font-size: 17px; }
+  .description { font-size: 13px; padding-top: 20px; line-height: 1.85; }
+  .skills, .facts { margin-top: 24px; padding-top: 20px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .applicant { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .emptyApplications { align-items: flex-start; padding: 20px 16px; }
+}
+
+@media (max-width: 380px) {
+  .hero, .about, .actionCard, .applications { padding-left: 16px; padding-right: 16px; }
+  .hero h1 { font-size: 23px; }
+  .facts { grid-template-columns: 1fr; }
+}
+
+.embedded {
+  max-width: none;
+  gap: 0;
+}
+
+.embedded .hero,
+.embedded .about,
+.embedded .actionCard,
+.embedded .applications {
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.embedded .hero {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  animation: none;
+}
+
+.embedded .hero h2 {
+  margin: 14px 0;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.embedded .heroTop,
+.embedded .heroBottom { gap: 12px; }
+.embedded .heroBottom { align-items: flex-start; flex-wrap: wrap; }
+.embedded .opportunityType { font-size: 10px; letter-spacing: .06em; }
+.embedded .location { gap: 8px 16px; }
+.embedded .location span { font-size: 12px; }
+.embedded .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.embedded .sectionHeading { gap: 6px; }
+.embedded .sectionHeading h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 650; line-height: 1.45; letter-spacing: -.015em; }
+.embedded .description { padding-top: 12px; font-size: 13px; line-height: 1.8; }
+.embedded .skills,
+.embedded .facts { margin-top: 20px; padding-top: 18px; }
+.embedded .skills h4 { font-size: 12px; font-weight: 650; line-height: 1.5; }
+.embedded .skills > div { margin-top: 10px; gap: 6px; }
+.embedded .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.embedded .facts dt { font-size: 11px; margin-bottom: 7px; }
+.embedded .facts dd { font-size: 12px; }
+.embedded .actionCard,
+.embedded .applications { border-top: 1px solid var(--line); }
+.embedded .actionCard,
+.embedded .applyForm { gap: 14px; }
+.embedded .actionIcon { display: none; }
+.embedded .actionCard { animation: none; }
+.embedded .field { gap: 7px; }
+.embedded .field textarea { min-height: 104px; }
+.embedded .characterCount { margin-top: -7px; }
+.embedded .actionCard :global(.button) { justify-self: start; width: auto; }
+.embedded :global(.button) { min-height: 38px; padding: 8px 16px; }
+.embedded > :global(.form-notice) { margin: 16px 24px 0; }
+.embedded .applicantList { margin-top: 16px; }
+.embedded .applicant { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 0; }
+.embedded .applicantContent { gap: 10px; }
+.embedded .applicant .field { max-width: 230px; }
+.embedded .emptyApplications { margin-top: 16px; padding: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
